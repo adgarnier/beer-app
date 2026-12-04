@@ -223,7 +223,6 @@ function renderChart() {
   drawChart(weekdayChart, weekdayEmpty, datedVisits
     ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((label, index) => ({label, count: weekdays[index]}))
     : []);
-  updateGraphPreview();
 }
 
 function render(openPubId = null) {
@@ -329,40 +328,12 @@ window.publishVisits = {
 };
 const visitGraphs = document.querySelector(".stats");
 const graphView = document.getElementById("graph-view");
-const graphMore = document.getElementById("graph-more");
-let showAllGraph = false;
-function updateGraphPreview() {
-  const activeChart = {pub: chart, time: timelineChart, weekday: weekdayChart}[graphView.value];
-  if (!activeChart) { graphMore.hidden = true; return; }
-  const bars = [...activeChart.children];
-  bars.forEach(bar => { bar.hidden = false; });
-  if (!bars.length) { graphMore.hidden = true; return; }
-  const gap = parseFloat(getComputedStyle(activeChart).columnGap) || 0;
-  const visibleCount = Math.max(1, Math.floor((activeChart.clientWidth + gap) / (bars[0].getBoundingClientRect().width + gap)));
-  if (!showAllGraph) bars.slice(visibleCount).forEach(bar => { bar.hidden = true; });
-  graphMore.hidden = bars.length <= visibleCount;
-  graphMore.textContent = showAllGraph ? "Show fewer" : "See more";
-  graphMore.setAttribute("aria-controls", activeChart.id);
-  graphMore.setAttribute("aria-expanded", String(showAllGraph));
-}
 graphView.addEventListener("change", () => {
-  showAllGraph = false;
   for (const view of ["pub", "time", "progress", "weekday"]) {
     document.getElementById(`${view}-graph`).hidden = graphView.value !== view;
   }
-  updateGraphPreview();
   visitGraphs.classList.remove("animate-bars");
   void visitGraphs.offsetWidth;
   visitGraphs.classList.add("animate-bars");
 });
-graphMore.addEventListener("click", () => {
-  showAllGraph = !showAllGraph;
-  updateGraphPreview();
-  if (showAllGraph) {
-    visitGraphs.classList.remove("animate-bars");
-    void visitGraphs.offsetWidth;
-    visitGraphs.classList.add("animate-bars");
-  }
-});
-window.addEventListener("resize", updateGraphPreview);
 init();
