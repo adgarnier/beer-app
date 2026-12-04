@@ -168,7 +168,7 @@ function drawChart(target, emptyMessage, entries) {
     name.textContent = label;
     const bar = document.createElement("span");
     bar.className = "chart-bar";
-    bar.style.width = `${count / max * 100}%`;
+    bar.style.height = `${count / max * 100}%`;
     bar.style.setProperty("--bar-delay", `${Math.min(index, 12) * 45}ms`);
     bar.setAttribute("aria-hidden", "true");
     const track = document.createElement("span");
