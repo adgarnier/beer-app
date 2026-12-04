@@ -1,1 +1,0 @@
-"""Account-based web app."""

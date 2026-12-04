@@ -1,1 +1,0 @@
-{% extends 'web/base.html' %}{% block content %}<h1>Resend confirmation</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button>Send confirmation link</button></form>{% endblock %}
