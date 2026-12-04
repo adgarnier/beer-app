@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pub'lish | Oxford pub map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=MedievalSharp&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="preview.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -13,7 +16,7 @@
 <body>
   <header><div><p class="eyebrow">Your Oxford pub companion</p><h1>Pub'lish</h1></div><div class="header-actions"><a href="../">About the project</a><details class="account-panel" aria-label="Your account"><summary id="account-summary">Sign in</summary><div class="account-menu"><p id="account-status" role="status">Checking account…</p><form id="account-form" hidden><label>Email <input type="email" name="email" autocomplete="email" required></label><label>Password <input type="password" name="password" autocomplete="current-password" minlength="6" required></label><button type="submit" name="action" value="signin">Sign in</button><button type="submit" name="action" value="signup">Create account</button></form><button id="signout" type="button" hidden>Sign out</button><button id="import-visits" type="button" hidden>Import visits from this browser</button><p id="account-error" role="alert" hidden></p></div></details></div></header>
   <main>
-    <section class="intro"><h2>Find your next favourite pub.</h2><p>Explore Oxford, search the list and keep track of where you've been.</p><p class="notice" id="storage-notice">Without an account, visits are saved only in this browser.</p></section>
+    <section class="intro"><h2>Find your next favourite pub.</h2><p>Explore Oxford, search the list, and keep track of where you've been.</p><p class="notice" id="storage-notice">Without an account, visits are saved only in this browser.</p></section>
     <div class="map-frame"><div id="map" aria-label="Map of Oxford pubs"></div><div class="map-welcome" aria-hidden="true"><div class="welcome-art"><pre class="welcome-sign"> _____                                                       _____
 ( ___ )                                                     ( ___ )
  |   |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|   |
@@ -51,7 +54,7 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠛⠛⠿⠿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⠛⠛⠛⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre></div></div></div></div>
     <p class="map-legend"><span class="legend-pin pin-visited" aria-hidden="true"></span> Visited pub <span class="legend-pin pin-unvisited" aria-hidden="true"></span> Unvisited pub</p>
     <details class="stats"><summary>My visit graphs</summary><div class="stats-content"><h2>Visits by pub</h2><p>See how many times you've visited each pub. Older visits without a recorded date are included.</p><p id="chart-empty">Your graph will appear after you record a visit.</p><ol id="visit-chart" class="visit-chart" aria-label="Number of visits per pub"></ol><h2 class="timeline-heading">Visits over time</h2><p>Visits grouped by month. Visits without a recorded date aren't included.</p><p id="timeline-empty">Your timeline will appear after you record a dated visit.</p><ol id="timeline-chart" class="visit-chart" aria-label="Number of visits per month"></ol></div></details>
-    <section class="list-section"><div class="list-heading"><div><h2>Explore pubs</h2><p id="count" role="status">Loading pubs…</p></div><label for="search">Search <input id="search" type="search" placeholder="Name, road or area"></label></div><label class="filter" for="visit-filter">Show <select id="visit-filter"><option value="all">All pubs</option><option value="visited">Visited pubs</option><option value="unvisited">Unvisited pubs</option></select></label><p id="error" role="alert" hidden></p><p id="empty" hidden></p><div id="pubs" class="pubs"></div></section>
+    <section class="list-section"><div class="list-heading"><div><h2>Explore pubs</h2><p id="count" role="status">Loading pubs…</p></div><label for="search">Search <input id="search" type="search" placeholder="Name, road, or area"></label></div><label class="filter" for="visit-filter">Show <select id="visit-filter"><option value="all">All pubs</option><option value="visited">Visited pubs</option><option value="unvisited">Unvisited pubs</option></select></label><p id="error" role="alert" hidden></p><p id="empty" hidden></p><div id="pubs" class="pubs"></div></section>
   </main>
   <footer>Pub data and credits in the <a href="../">project documentation</a>. Map data © OpenStreetMap contributors.</footer>
 </body>
