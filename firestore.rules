@@ -5,7 +5,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAuthenticated() { return request.auth != null; }
-    function isOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
     function uidUnchanged(uid) { return isOwner(uid); }
     function uidNotModified(uid) { return isOwner(uid); }
     function isValidVisits() {
