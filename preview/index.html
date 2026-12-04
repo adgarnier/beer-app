@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pub'lish | Oxford pub map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header><div><p class="eyebrow">Your Oxford pub companion</p><h1>Pub'lish</h1></div><a href="../">About the project</a></header>
+  <main>
+    <section class="intro"><h2>Find your next favourite pub.</h2><p>Explore Oxford, search the list and keep track of where you've been.</p><p class="notice">Visits are saved in this browser on this device. They won't sync to other devices and may be lost if browser data is cleared.</p></section>
+    <div id="map" aria-label="Map of Oxford pubs"></div>
+    <section class="list-section"><div class="list-heading"><div><h2>Explore pubs</h2><p id="count" role="status">Loading pubs…</p></div><label for="search">Search <input id="search" type="search" placeholder="Name, road or area"></label></div><p id="error" role="alert" hidden></p><div id="pubs" class="pubs"></div></section>
+  </main>
+  <footer>Pub data and credits in the <a href="../">project documentation</a>. Map data © OpenStreetMap contributors.</footer>
+</body>
+</html>

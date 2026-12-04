@@ -1,0 +1,1 @@
+{% extends 'web/base.html' %}{% block content %}<h1>Delete your account</h1><p>This permanently deletes your account and its saved visits from the app.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Delete account and visits</button></form>{% endblock %}

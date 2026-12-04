@@ -1,0 +1,1 @@
+{% extends 'web/base.html' %}{% block content %}<h1>Log in</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button>Log in</button></form><p><a href="{% url 'password_reset' %}">Forgot your password?</a> · <a href="{% url 'resend_verification' %}">Resend confirmation</a></p><p>New to Pub'lish? <a href="{% url 'signup' %}">Create an account</a>.</p>{% endblock %}
