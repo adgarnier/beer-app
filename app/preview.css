@@ -37,3 +37,42 @@ footer{padding:1.5rem}button:focus-visible,input:focus-visible,select:focus-visi
 @media (prefers-reduced-motion:reduce){.stats.animate-bars .chart-bar{animation:none}}
 .account-panel{margin:1.5rem 0;padding:1rem 1.25rem;background:#fff9ed;border:1px solid #b89462;border-radius:8px}.account-panel h2{margin:.1rem 0 .6rem}.account-panel form{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem}.account-panel form[hidden],.account-panel [hidden]{display:none}.account-panel label{display:grid;gap:.2rem}.account-panel input{padding:.5rem;max-width:16rem}.account-panel button{padding:.55rem .85rem;cursor:pointer}.account-panel #account-error{color:#8b2424}
 .header-actions{display:flex;align-items:center;gap:1.25rem}.header-actions>a{white-space:nowrap}.account-panel{position:relative;margin:0;padding:0;background:transparent;border:0;border-radius:0;color:#39291e}.account-panel summary{list-style:none;cursor:pointer;border:1px solid #d7ad70;border-radius:4px;padding:.55rem .8rem;color:#fff4d9;white-space:nowrap}.account-panel summary::-webkit-details-marker{display:none}.account-panel summary:hover,.account-panel[open] summary{background:#684630}.account-menu{position:absolute;z-index:1000;right:0;top:calc(100% + .55rem);width:min(22rem,calc(100vw - 2rem));padding:1rem;background:#fff9ed;border:1px solid #b89462;border-radius:5px;box-shadow:0 5px 18px #24160d55}.account-menu p{margin:.1rem 0 .8rem}.account-panel form{display:grid;gap:.55rem}.account-panel input{width:100%;max-width:none}.account-panel button{background:#653a28;color:#fff8ea;border:0;border-radius:3px;font:inherit}.account-panel #signout,.account-panel #import-visits{margin:.25rem .25rem .25rem 0}@media(max-width:600px){header{gap:1rem;align-items:flex-start}.header-actions{align-items:flex-end;flex-direction:column;gap:.45rem}header h1{font-size:2rem}}
+
+/* Candlelight, timber and parchment for the tavern. */
+body{background:repeating-linear-gradient(90deg,#2d1b16 0,#3d261c 95px,#251610 98px,#4a2e21 102px);color:#38271b}
+header{background:linear-gradient(180deg,#291914,#493024 55%,#2e1b14);border-bottom:4px solid #bf9050;box-shadow:0 5px 18px #160c09aa}
+header h1{font-variant:small-caps;letter-spacing:.09em;text-shadow:0 2px #180c08,0 0 20px #dba35166}
+header .eyebrow{color:#e6c488}
+main{background:radial-gradient(ellipse at 50% 0,#fff8e4 0,#f1e3c4 65%,#e8d6b3 100%);box-shadow:0 0 30px #160b0780;padding:0 clamp(1rem,3vw,2.5rem)}
+.intro{position:relative;text-align:center;padding:3rem 0 2rem}.intro::before{content:'✦  ⚔  ✦';display:block;color:#9b6b30;letter-spacing:.4em;margin-bottom:.7rem}.intro h2{font-variant:small-caps;letter-spacing:.025em}.intro>p:not(.notice){font-size:1.1rem}.notice{text-align:left;border:1px solid #d3b988;border-left:4px solid #a57232;background:#ead9b7;box-shadow:inset 0 0 20px #c3a77533}
+#map{border:8px ridge #815b37;box-shadow:0 4px 14px #3c261c66}.map-welcome{inset:8px}
+.stats,.pub{background:linear-gradient(145deg,#fff9ea,#f2e4c9);border:1px solid #c5a67a;box-shadow:0 3px 7px #4e301b24,inset 0 0 18px #dbc49b30}.stats{border-top:4px solid #7d4d2b}.stats summary{font-variant:small-caps;font-size:1.2rem;letter-spacing:.03em}.stats summary::marker{color:#a27538}
+.pubs{gap:1rem}.pub{border-top:4px solid #8c5b31;padding:1.15rem}.pub h3{font-variant:small-caps;font-size:1.3rem;letter-spacing:.02em}.pub h3::before{content:'✦';color:#a2763d;font-size:.75rem;margin-right:.5rem}.pub button,.map-popup button,.account-panel button{background:#633322;color:#fff4dc;border:1px solid #4b261a;box-shadow:inset 0 1px #ffffff30}.pub button:hover,.map-popup button:hover,.account-panel button:hover{background:#80452d}.visit-controls .remove-visit,.map-popup .remove-visit{background:#e7d6b8;color:#523423;border-color:#b99c75}
+.chart-track{background:#dfcba9;border:1px solid #c4a77b}.chart-bar{background:linear-gradient(90deg,#754322,#ba8542)}
+.account-panel summary{background:#533323;box-shadow:inset 0 0 0 2px #3a2119}.account-menu{background:#fff5df;border:2px solid #a97b42;color:#39291e}footer{color:#f0d8b0}footer a{color:#ffe1a0}
+@media(max-width:600px){.intro{padding:2rem 0 1.5rem}.pubs{gap:.7rem}#map{border-width:5px}.map-welcome{inset:5px}}
+
+:root{font-family:"IM Fell English",Georgia,serif;font-size:18px}
+h1,h2,h3,.stats summary,.account-panel summary{font-family:MedievalSharp,Georgia,serif;font-variant:normal}
+.chart-bar{position:relative;overflow:hidden;background:linear-gradient(180deg,#f8d67a 0 15%,#d99420 18%,#b9670b 80%,#8f4c0c 100%);box-shadow:inset 0 1px #fff4c2,inset 0 -2px #78400a66}
+.chart-bar::after{content:"";position:absolute;inset:-100% 0 0;background-image:radial-gradient(circle,#fff1b0cc 0 1.4px,transparent 2px),radial-gradient(circle,#fff3c8aa 0 1px,transparent 1.7px);background-size:31px 17px,23px 13px;background-position:4px 7px,12px 2px;animation:beer-bubbles 2.4s linear infinite;pointer-events:none}
+@keyframes beer-bubbles{from{transform:translateY(35%)}to{transform:translateY(0)}}
+/* A fixed foamy surface keeps the bar visibly full; two irregular bubble layers drift through the beer. */
+.chart-bar{background:linear-gradient(180deg,#fff8da 0 3px,#f4dfa4 4px 6px,#e6a83e 7px,#c77b18 70%,#9a510e 100%)}
+.chart-bar::before,.chart-bar::after{content:"";position:absolute;inset:5px 0 0;pointer-events:none}
+.chart-bar::before{background:radial-gradient(circle at 8% 78%,#fff3cb 0 1px,transparent 2px),radial-gradient(circle at 31% 35%,#ffe7a4 0 2px,transparent 3px),radial-gradient(circle at 67% 91%,#fff5d5 0 1.5px,transparent 2.5px),radial-gradient(circle at 91% 48%,#ffe7a4 0 1px,transparent 2px);background-size:71px 29px,103px 37px,89px 31px,127px 43px;animation:beer-bubbles-a 2.9s linear infinite}
+.chart-bar::after{background:radial-gradient(circle at 22% 65%,#fff7d9 0 1px,transparent 2px),radial-gradient(circle at 74% 28%,#ffe5a1 0 1.8px,transparent 3px),radial-gradient(circle at 46% 87%,#fff3cb 0 1px,transparent 2px);background-size:97px 41px,67px 33px,113px 47px;animation:beer-bubbles-b 3.7s linear infinite}
+@keyframes beer-bubbles-a{to{background-position:0 -58px,0 -74px,0 -62px,0 -86px}}
+@keyframes beer-bubbles-b{to{background-position:0 -82px,0 -66px,0 -94px}}
+@media (prefers-reduced-motion:reduce){.chart-bar::before,.chart-bar::after{animation:none}}
+.chart-bar::before{animation-duration:7.3s}.chart-bar::after{animation-duration:9.1s}
+.visit-chart li:nth-child(4n+1) .chart-bar::before{animation-delay:-1.7s}.visit-chart li:nth-child(4n+1) .chart-bar::after{animation-delay:-5.2s}
+.visit-chart li:nth-child(4n+2) .chart-bar::before{animation-delay:-4.3s}.visit-chart li:nth-child(4n+2) .chart-bar::after{animation-delay:-2.1s}
+.visit-chart li:nth-child(4n+3) .chart-bar::before{animation-delay:-6.1s}.visit-chart li:nth-child(4n+3) .chart-bar::after{animation-delay:-7.4s}
+.visit-chart li:nth-child(4n) .chart-bar::before{animation-delay:-2.8s}.visit-chart li:nth-child(4n) .chart-bar::after{animation-delay:-3.6s}
+.visit-chart{display:flex;gap:.65rem;overflow-x:auto;padding:.35rem .15rem .8rem;align-items:stretch}.visit-chart li{display:grid;grid-template-columns:1fr;grid-template-rows:1.4rem 10rem minmax(3.5rem,auto);gap:.35rem;flex:0 0 6.5rem;margin:0;min-height:0;text-align:center;align-items:stretch}.chart-value{grid-row:1;text-align:center}.chart-track{grid-row:2;display:flex;align-items:flex-end;width:100%;height:10rem;overflow:hidden}.chart-bar{width:100%;flex:none;border-radius:3px 3px 0 0}.chart-name{grid-row:3;line-height:1.15;overflow-wrap:normal;hyphens:auto}
+.stats.animate-bars .chart-bar{transform-origin:center bottom;animation-name:chart-bar-rise}
+@keyframes chart-bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.chart-bar::before{background-size:100% 29px,100% 37px,100% 31px,100% 43px}
+.chart-bar::after{background-size:100% 41px,100% 33px,100% 47px}
+.pub h3{font-variant:normal;text-transform:none}
