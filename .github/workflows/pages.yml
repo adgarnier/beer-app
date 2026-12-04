@@ -38,6 +38,9 @@ jobs:
 
       - name: Add pages marker
         run: touch docs/_build/html/.nojekyll
+
+      - name: Set custom domain
+        run: echo 'pub-lish.co.uk' > docs/_build/html/CNAME
         
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
