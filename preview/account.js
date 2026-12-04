@@ -1,5 +1,5 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {getFirestore, doc, getDoc, setDoc} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const app = initializeApp({
@@ -17,6 +17,8 @@ const signoutButton = document.getElementById("signout");
 const importButton = document.getElementById("import-visits");
 const notice = document.getElementById("storage-notice");
 const summary = document.getElementById("account-summary");
+const resendButton = document.getElementById("resend-verification");
+const checkButton = document.getElementById("check-verification");
 let currentUser = null;
 
 function showError(message) { error.textContent = message; error.hidden = false; }
@@ -26,16 +28,18 @@ function validVisits(value) {
   return Object.values(value).every(dates => Array.isArray(dates) && dates.every(date => date === null || /^\d{4}-\d{2}-\d{2}$/.test(date)));
 }
 async function saveAccountVisits(visits) {
-  if (!currentUser || !validVisits(visits)) throw new Error("Invalid visits");
+  if (!currentUser?.emailVerified || !validVisits(visits)) throw new Error("Account not verified or visits invalid");
   await setDoc(accountRef(currentUser), {visits: JSON.stringify(visits)});
 }
 
-onAuthStateChanged(auth, async user => {
+async function showAccount(user) {
   currentUser = user;
   error.hidden = true;
   form.hidden = !!user;
   signoutButton.hidden = !user;
   importButton.hidden = true;
+  resendButton.hidden = true;
+  checkButton.hidden = true;
   if (!user) {
     summary.textContent = "Sign in";
     status.textContent = "Sign in or create an account to sync visits across devices.";
@@ -44,6 +48,14 @@ onAuthStateChanged(auth, async user => {
     return;
   }
   summary.textContent = "My account";
+  if (!user.emailVerified) {
+    status.textContent = `Verify ${user.email} to sync your visits.`;
+    notice.textContent = "Verify your email to save visits across devices. Until then, visits stay in this browser.";
+    resendButton.hidden = false;
+    checkButton.hidden = false;
+    window.publishVisits.useBrowser();
+    return;
+  }
   window.publishVisits.holdAccount();
   status.textContent = `Loading visits for ${user.email}…`;
   try {
@@ -59,7 +71,8 @@ onAuthStateChanged(auth, async user => {
     status.textContent = `Signed in as ${user.email}, but visits could not load.`;
     showError("Please refresh and try again before recording a visit.");
   }
-});
+}
+onAuthStateChanged(auth, showAccount);
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
@@ -69,13 +82,38 @@ form.addEventListener("submit", async event => {
   const action = event.submitter?.value;
   error.hidden = true;
   try {
-    if (action === "signup") await createUserWithEmailAndPassword(auth, email, password);
+    if (action === "signup") {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await sendEmailVerification(result.user);
+      status.textContent = `Verification email sent to ${email}.`;
+    }
     else await signInWithEmailAndPassword(auth, email, password);
     form.reset();
   } catch (cause) {
     showError(cause.code === "auth/email-already-in-use" ? "That email already has an account. Please sign in." :
       cause.code === "auth/weak-password" ? "Choose a longer password." : "Could not sign in. Check your details and try again.");
   }
+});
+resendButton.addEventListener("click", async () => {
+  if (!currentUser) return;
+  resendButton.disabled = true;
+  try {
+    await sendEmailVerification(currentUser);
+    status.textContent = `Verification email sent to ${currentUser.email}.`;
+  } catch (_) { showError("Could not send the email right now. Please try again later."); }
+  finally { resendButton.disabled = false; }
+});
+checkButton.addEventListener("click", async () => {
+  if (!currentUser) return;
+  checkButton.disabled = true;
+  try {
+    await currentUser.reload();
+    if (currentUser.emailVerified) {
+      await currentUser.getIdToken(true);
+      await showAccount(currentUser);
+    } else status.textContent = "Email not verified yet. Open the link in your inbox, then check again.";
+  } catch (_) { showError("Could not check verification. Please try again."); }
+  finally { checkButton.disabled = false; }
 });
 signoutButton.addEventListener("click", async () => {
   try { await signOut(auth); } catch (_) { showError("Could not sign out. Please try again."); }
