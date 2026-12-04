@@ -2,6 +2,8 @@ const storageKey = "publish-preview-visits-v3";
 const datedStorageKey = "publish-preview-visits-v2";
 const legacyStorageKey = "publish-preview-visits-v1";
 const pubList = document.getElementById("pubs");
+const pubsMore = document.getElementById("pubs-more");
+let showAllPubs = false;
 const search = document.getElementById("search");
 const visitFilter = document.getElementById("visit-filter");
 const empty = document.getElementById("empty");
@@ -11,6 +13,10 @@ const chart = document.getElementById("visit-chart");
 const chartEmpty = document.getElementById("chart-empty");
 const timelineChart = document.getElementById("timeline-chart");
 const timelineEmpty = document.getElementById("timeline-empty");
+const weekdayChart = document.getElementById("weekday-chart");
+const weekdayEmpty = document.getElementById("weekday-empty");
+const discoveryProgress = document.getElementById("discovery-progress");
+const progressCount = document.getElementById("progress-count");
 let pubs = [];
 let visited = new Map();
 let storageReadable = true;
@@ -95,7 +101,7 @@ function visitControls(pub, inPopup = false) {
     dates.forEach((date, index) => {
       const item = document.createElement("li");
       const detail = document.createElement("span");
-      detail.textContent = date ? `Visited: ${date}` : "Visited · date not recorded";
+      detail.textContent = date || "Date not recorded";
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "remove-visit";
@@ -189,11 +195,21 @@ function renderChart() {
       a.label.replace(/^the\s+/i, "").localeCompare(b.label.replace(/^the\s+/i, ""), "en", {sensitivity: "base"}) ||
       a.label.localeCompare(b.label, "en", {sensitivity: "base"}));
   drawChart(chart, chartEmpty, entries);
+  const discovered = entries.length;
+  discoveryProgress.max = Math.max(1, pubs.length);
+  discoveryProgress.value = discovered;
+  progressCount.textContent = `${discovered} of ${pubs.length} pubs visited · ${pubs.length ? Math.round(discovered / pubs.length * 100) : 0}%`;
 
   const months = new Map();
+  const weekdays = Array(7).fill(0);
+  let datedVisits = 0;
   for (const pub of pubs) {
     for (const date of visited.get(String(pub.id)) || []) {
       if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+      if (Number.isNaN(day)) continue;
+      weekdays[(day + 6) % 7]++;
+      datedVisits++;
       const month = date.slice(0, 7);
       months.set(month, (months.get(month) || 0) + 1);
     }
@@ -204,6 +220,10 @@ function renderChart() {
     count
   }));
   drawChart(timelineChart, timelineEmpty, timeline);
+  drawChart(weekdayChart, weekdayEmpty, datedVisits
+    ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map((label, index) => ({label, count: weekdays[index]}))
+    : []);
+  updateGraphPreview();
 }
 
 function render(openPubId = null) {
@@ -246,7 +266,25 @@ function render(openPubId = null) {
       }
     }
   }
+  updatePubRows();
 }
+
+function updatePubRows() {
+  const cards = [...pubList.children];
+  cards.forEach(card => { card.hidden = false; });
+  if (!cards.length) { pubsMore.hidden = true; return; }
+  const gap = parseFloat(getComputedStyle(pubList).columnGap) || 0;
+  const visibleCount = Math.max(1, Math.floor((pubList.clientWidth + gap) / (230 + gap)));
+  if (!showAllPubs) cards.slice(visibleCount).forEach(card => { card.hidden = true; });
+  pubsMore.hidden = cards.length <= visibleCount;
+  pubsMore.textContent = showAllPubs ? "Show fewer pubs" : "See more pubs";
+  pubsMore.setAttribute("aria-expanded", String(showAllPubs));
+}
+pubsMore.addEventListener("click", () => {
+  showAllPubs = !showAllPubs;
+  updatePubRows();
+});
+window.addEventListener("resize", updatePubRows);
 
 async function init() {
   if (typeof L !== "undefined") {
@@ -290,11 +328,41 @@ window.publishVisits = {
   }
 };
 const visitGraphs = document.querySelector(".stats");
-visitGraphs.addEventListener("toggle", () => {
+const graphView = document.getElementById("graph-view");
+const graphMore = document.getElementById("graph-more");
+let showAllGraph = false;
+function updateGraphPreview() {
+  const activeChart = {pub: chart, time: timelineChart, weekday: weekdayChart}[graphView.value];
+  if (!activeChart) { graphMore.hidden = true; return; }
+  const bars = [...activeChart.children];
+  bars.forEach(bar => { bar.hidden = false; });
+  if (!bars.length) { graphMore.hidden = true; return; }
+  const gap = parseFloat(getComputedStyle(activeChart).columnGap) || 0;
+  const visibleCount = Math.max(1, Math.floor((activeChart.clientWidth + gap) / (bars[0].getBoundingClientRect().width + gap)));
+  if (!showAllGraph) bars.slice(visibleCount).forEach(bar => { bar.hidden = true; });
+  graphMore.hidden = bars.length <= visibleCount;
+  graphMore.textContent = showAllGraph ? "Show fewer" : "See more";
+  graphMore.setAttribute("aria-controls", activeChart.id);
+  graphMore.setAttribute("aria-expanded", String(showAllGraph));
+}
+graphView.addEventListener("change", () => {
+  showAllGraph = false;
+  for (const view of ["pub", "time", "progress", "weekday"]) {
+    document.getElementById(`${view}-graph`).hidden = graphView.value !== view;
+  }
+  updateGraphPreview();
   visitGraphs.classList.remove("animate-bars");
-  if (visitGraphs.open) {
+  void visitGraphs.offsetWidth;
+  visitGraphs.classList.add("animate-bars");
+});
+graphMore.addEventListener("click", () => {
+  showAllGraph = !showAllGraph;
+  updateGraphPreview();
+  if (showAllGraph) {
+    visitGraphs.classList.remove("animate-bars");
     void visitGraphs.offsetWidth;
     visitGraphs.classList.add("animate-bars");
   }
 });
+window.addEventListener("resize", updateGraphPreview);
 init();
