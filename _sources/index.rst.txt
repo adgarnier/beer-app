@@ -6,6 +6,8 @@
 Pub'lish documentation
 ======================
 
+Try the `Pub'lish web preview <app/>`_ to explore the map and save visits in your browser.
+
 .. code-block::
       
     _____                                                       _____
@@ -46,3 +48,4 @@ See the README file `here`_.
    Your Guide to Pub'lishing <guide>
    Quick Start <quickstart>
    Reference <reference>
+
