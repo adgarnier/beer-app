@@ -5,8 +5,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAuthenticated() { return request.auth != null; }
+    function isAccountOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
     function isOwner(uid) {
-      return isAuthenticated() && request.auth.uid == uid
+      return isAccountOwner(uid)
         && request.auth.token.email_verified == true;
     }
     function uidUnchanged(uid) { return isOwner(uid); }
@@ -22,6 +23,7 @@ service cloud.firestore {
       allow get: if isOwner(uid);
       allow create: if uidUnchanged(uid) && isValidVisits();
       allow update: if uidNotModified(uid) && isValidVisits();
+      allow delete: if isAccountOwner(uid);
     }
   }
 }

@@ -1,6 +1,6 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import {getFirestore, doc, getDoc, setDoc} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, deleteUser, signOut} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {getFirestore, doc, getDoc, setDoc, deleteDoc} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDI_DCqWFzps_ORtn00sXoAEfMt9aRvEvw",
@@ -19,6 +19,12 @@ const notice = document.getElementById("storage-notice");
 const summary = document.getElementById("account-summary");
 const resendButton = document.getElementById("resend-verification");
 const checkButton = document.getElementById("check-verification");
+const resetToggle = document.getElementById("reset-toggle");
+const resetForm = document.getElementById("reset-form");
+const resetCancel = document.getElementById("reset-cancel");
+const deleteToggle = document.getElementById("delete-toggle");
+const deleteForm = document.getElementById("delete-form");
+const deleteCancel = document.getElementById("delete-cancel");
 let currentUser = null;
 
 function showError(message) { error.textContent = message; error.hidden = false; }
@@ -36,6 +42,10 @@ async function showAccount(user) {
   currentUser = user;
   error.hidden = true;
   form.hidden = !!user;
+  resetToggle.hidden = !!user;
+  resetForm.hidden = true;
+  deleteToggle.hidden = !user;
+  deleteForm.hidden = true;
   signoutButton.hidden = !user;
   importButton.hidden = true;
   resendButton.hidden = true;
@@ -73,6 +83,74 @@ async function showAccount(user) {
   }
 }
 onAuthStateChanged(auth, showAccount);
+
+resetToggle.addEventListener("click", () => {
+  resetForm.hidden = false;
+  form.hidden = true;
+  resetToggle.hidden = true;
+  resetForm.elements.email.value = form.elements.email.value;
+  resetForm.elements.email.focus();
+});
+resetCancel.addEventListener("click", () => {
+  resetForm.hidden = true;
+  form.hidden = false;
+  resetToggle.hidden = false;
+});
+resetForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = resetForm.elements.email.value.trim();
+  const submit = resetForm.querySelector('[type="submit"]');
+  submit.disabled = true;
+  error.hidden = true;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    status.textContent = "If an account exists for that email, a reset link is on its way.";
+    resetForm.reset();
+  } catch (cause) {
+    if (cause.code === "auth/user-not-found") status.textContent = "If an account exists for that email, a reset link is on its way.";
+    else showError("Could not send the reset link. Please try again later.");
+  } finally { submit.disabled = false; }
+});
+
+deleteToggle.addEventListener("click", () => {
+  deleteForm.hidden = false;
+  deleteToggle.hidden = true;
+  deleteForm.elements.password.focus();
+});
+deleteCancel.addEventListener("click", () => {
+  deleteForm.reset();
+  deleteForm.hidden = true;
+  deleteToggle.hidden = false;
+});
+deleteForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const user = auth.currentUser;
+  if (!user?.email) return;
+  const submit = deleteForm.querySelector('[type="submit"]');
+  submit.disabled = true;
+  error.hidden = true;
+  let savedVisits = null;
+  let visitsDeleted = false;
+  try {
+    const credential = EmailAuthProvider.credential(user.email, deleteForm.elements.password.value);
+    await reauthenticateWithCredential(user, credential);
+    if (user.emailVerified) savedVisits = await getDoc(accountRef(user));
+    await deleteDoc(accountRef(user));
+    visitsDeleted = true;
+    await deleteUser(user);
+    deleteForm.reset();
+    status.textContent = "Your account and saved visits were deleted.";
+  } catch (cause) {
+    if (visitsDeleted && savedVisits?.exists() && auth.currentUser?.uid === user.uid) {
+      try { await setDoc(accountRef(user), savedVisits.data()); } catch (_) {
+        showError("Account deletion stopped and saved visits could not be restored. Contact us for help.");
+        return;
+      }
+    }
+    showError(cause.code === "auth/wrong-password" || cause.code === "auth/invalid-credential"
+      ? "That password is incorrect." : "Could not delete the account. Please try again or contact us.");
+  } finally { submit.disabled = false; }
+});
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
