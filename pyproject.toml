@@ -19,7 +19,6 @@ dependencies = [
     "numpy",
     "pandas",
     "matplotlib",
-    "Django>=5.2,<5.3",
 ]
 
 [project.optional-dependencies]
@@ -32,11 +31,6 @@ dev = [
 docs = [
     "sphinx",
 ]
-production = [
-    "dj-database-url>=2.3,<4",
-    "gunicorn>=23,<24",
-    "psycopg[binary]>=3.2,<4",
-]
 
 [project.scripts]
 beer-app = "beer_app.run:main"
@@ -46,7 +40,7 @@ oxford-pub-map = "beer_app.oxford_map:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-beer_app = ["data/*.csv", "templates/*.html", "templates/*.css", "templates/*.js", "images/*", "web/templates/web/*.html", "web/templates/registration/*.html", "web/templates/registration/*.txt"]
+beer_app = ["data/*.csv", "templates/*.html", "templates/*.css", "templates/*.js", "images/*"]
 
 [tool.ruff]
 line-length = 120
