@@ -3,6 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore Oxford pubs on an interactive map, track your visits, and discover your next favourite pub.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pub'lish | Oxford pub map">
+    <meta property="og:description" content="Explore Oxford pubs on an interactive map, track your visits, and discover your next favourite pub.">
+    <meta property="og:url" content="https://pub-lish.co.uk/oxford/">
+    <meta name="twitter:card" content="summary">
     <title>
       Pub'lish | Oxford pub map
     </title>
@@ -18,9 +24,6 @@
   <body>
     <header>
       <div>
-        <p class="eyebrow">
-          Your Oxford pub companion
-        </p>
         <h1>
           Pub'lish
         </h1>
@@ -113,10 +116,10 @@
     <main>
       <section class="intro">
         <h2>
-          Find your next favourite pub.
+          Your Oxford pub companion.
         </h2>
         <p>
-          Explore Oxford, search the list, and keep track of where you've been.
+          Explore Oxford and keep track of where you've pub'lished.
         </p>
         <p class="notice" id="storage-notice">
           Without an account, visits are saved only in this browser.
@@ -180,22 +183,22 @@
       <section class="stats">
         <div class="stats-title">
           <h2>
-            My visit graphs
+            My pints
           </h2>
           <label class="graph-picker" for="graph-view">
             Show graph
             <select id="graph-view">
               <option value="progress" selected>
-                Pub discovery
+                Pub progress
               </option>
               <option value="pub">
-                Visits by pub
+                Pub'lishes by pub
               </option>
               <option value="time">
-                Visits over time
+                Pub'lishes over time
               </option>
               <option value="weekday">
-                Visits by weekday
+                Pub'lishes by weekday
               </option>
             </select>
           </label>
@@ -203,26 +206,26 @@
         <div class="stats-content">
           <div id="pub-graph" hidden>
             <h2>
-              Visits by pub
+              Pub'lish by pub
             </h2>
             <p>
               See how many times you've visited each pub.
             </p>
             <p id="chart-empty">
-              Your graph will appear after you record a visit.
+              Your graph will appear after you pub'lish.
             </p>
             <ol id="visit-chart" class="visit-chart" aria-label="Number of visits per pub">
             </ol>
           </div>
           <div id="time-graph" hidden>
             <h2>
-              Visits over time
+              Pub'lishes over time
             </h2>
             <p>
-              Visits grouped by month.
+              Pub visits grouped by month.
             </p>
             <p id="timeline-empty">
-              Your timeline will appear after you record a dated visit.
+              Your timeline will appear after you pub'lish.
             </p>
             <ol id="timeline-chart" class="visit-chart" aria-label="Number of visits per month">
             </ol>
@@ -232,23 +235,23 @@
               Pub discovery
             </h2>
             <p>
-              How many Oxford pubs have you visited at least once?
+              How many Oxford pubs have you pub'lished at?
             </p>
             <p id="progress-count" class="progress-count" role="status">
-              0 of 0 pubs visited
+              0 of 0 pubs pub'lished
             </p>
             <progress id="discovery-progress" value="0" max="1" aria-label="Pubs visited">
             </progress>
           </div>
           <div id="weekday-graph" hidden>
             <h2>
-              Visits by weekday
+              Pub'lishes by weekday
             </h2>
             <p>
-              See which days you tend to visit pubs.
+              See which days you visit the pub.
             </p>
             <p id="weekday-empty">
-              Your graph will appear after you record a dated visit.
+              Your graph will appear after you pub'lish.
             </p>
             <ol id="weekday-chart" class="visit-chart" aria-label="Number of visits by weekday">
             </ol>
@@ -304,7 +307,22 @@
       </a>.
       <a href="privacy.html">
         Privacy notice
-      </a>. Map data © OpenStreetMap contributors.
+      </a> · <details class="request-panel">
+        <summary id="request-open">Missing a pub?</summary>
+        <section class="request-menu" aria-label="Suggest a pub">
+          <h2 id="request-title">Suggest a pub</h2>
+          <p>Suggest one for the map.</p>
+          <form action="https://formsubmit.co/ab87178c2d0fa51b7a2a9e7b48f50c7c" method="POST">
+            <input type="hidden" name="_subject" value="Pub suggestion for Pub'lish">
+            <input type="hidden" name="_next" value="https://pub-lish.co.uk/oxford/?request=sent">
+            <label for="requested-pub">Pub name</label>
+            <input id="requested-pub" name="pub" type="text" maxlength="120" required>
+            <label for="requested-location">Area or address (optional)</label>
+            <input id="requested-location" name="location" type="text" maxlength="200">
+            <button type="submit">Request this pub</button>
+          </form>
+        </section>
+      </details>. Map data © OpenStreetMap contributors.
     </footer>
   </body>
 </html>
