@@ -40,7 +40,7 @@ jobs:
         run: touch docs/_build/html/.nojekyll
 
       - name: Add custom 404 page
-        run: cp docs/404.html docs/_build/html/404.html
+        run: cp docs/404.html docs/404.css docs/_build/html/
 
       - name: Set custom domain
         run: echo 'pub-lish.co.uk' > docs/_build/html/CNAME
