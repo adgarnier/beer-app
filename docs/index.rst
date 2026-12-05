@@ -6,7 +6,7 @@
 Pub'lish documentation
 ======================
 
-Try the `Pub'lish web preview <app/>`_ to explore the map and save visits in your browser.
+Try the `Pub'lish web preview <oxford/>`_ to explore the map and save visits in your browser.
 
 .. code-block::
       

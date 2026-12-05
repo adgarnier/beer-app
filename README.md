@@ -8,7 +8,7 @@
 
 The web app lets people explore Oxford pubs, search, graph visits, and sign in with Firebase to save visits across devices. Guests can save visits in this browser and import them into an account later.
 
-To try it locally, run `python scripts/build_preview.py`, then `python -m http.server 8000 --directory build/preview` and open http://localhost:8000/. The documentation workflow publishes the app at `app/` on GitHub Pages when changes are merged to `main`.
+To try it locally, run `python scripts/build_preview.py`, then `python -m http.server 8000 --directory build/preview` and open http://localhost:8000/. The documentation workflow publishes the app at `oxford/` on GitHub Pages when changes are merged to `main`.
 
 Firebase Authentication and Firestore are configured in `firebase.json` and `firestore.rules`. The Firebase web configuration in `preview/account.js` is public; do not commit service account keys. Before broadly sharing the app, test account creation, sign-in, saving visits, import, and access from a second browser. Review the Firestore rules and publish a privacy notice.
 
@@ -66,7 +66,7 @@ Quit
 ```
 
 ### Run the App
-For more usage information, visit the website [here](https://adgarnier.github.io/beer-app/).
+For more usage information, visit the [Pub'lish web app](https://pub-lish.co.uk/oxford/).
 
 ## License & Disclosures
 This project is licensed under the MIT license. See: [MIT](LICENSE).

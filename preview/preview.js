@@ -1,6 +1,19 @@
 const storageKey = "publish-preview-visits-v3";
 const datedStorageKey = "publish-preview-visits-v2";
 const legacyStorageKey = "publish-preview-visits-v1";
+if (new URLSearchParams(location.search).get("request") === "sent") {
+  history.replaceState(null, "", location.pathname);
+  window.addEventListener("DOMContentLoaded", () => {
+    const panel = document.querySelector(".request-panel");
+    const form = panel?.querySelector("form");
+    const status = document.createElement("p");
+    status.className = "request-status";
+    status.textContent = "Thanks — your suggestion has been sent.";
+    status.setAttribute("role", "status");
+    form?.replaceWith(status);
+    if (panel) panel.open = true;
+  });
+}
 const pubList = document.getElementById("pubs");
 const pubsMore = document.getElementById("pubs-more");
 let showAllPubs = false;
