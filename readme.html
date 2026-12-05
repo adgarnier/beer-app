@@ -217,7 +217,7 @@
 <h2 id="installation-requirements">Installation &amp; Requirements</h2>
 <h3 id="github-pages-app">GitHub Pages app</h3>
 <p>The web app lets people explore Oxford pubs, search, graph visits, and sign in with Firebase to save visits across devices. Guests can save visits in this browser and import them into an account later.</p>
-<p>To try it locally, run <code>python scripts/build_preview.py</code>, then <code>python -m http.server 8000 --directory build/preview</code> and open http://localhost:8000/. The documentation workflow publishes the app at <code>app/</code> on GitHub Pages when changes are merged to <code>main</code>.</p>
+<p>To try it locally, run <code>python scripts/build_preview.py</code>, then <code>python -m http.server 8000 --directory build/preview</code> and open http://localhost:8000/. The documentation workflow publishes the app at <code>oxford/</code> on GitHub Pages when changes are merged to <code>main</code>.</p>
 <p>Firebase Authentication and Firestore are configured in <code>firebase.json</code> and <code>firestore.rules</code>. The Firebase web configuration in <code>preview/account.js</code> is public; do not commit service account keys. Before broadly sharing the app, test account creation, sign-in, saving visits, import, and access from a second browser. Review the Firestore rules and publish a privacy notice.</p>
 <p>The original Python terminal app remains available below. Its local visit data is separate from Firebase account visits.</p>
 <ul>
@@ -241,7 +241,7 @@ Example commands:</code></pre>
 <p>Crawl Create your own pub crawl. Use ‘crawl –help’ for more information.</p>
 <p>Quit Stop the map server and close PUB’LISH. ```</p>
 <h3 id="run-the-app-1">Run the App</h3>
-<p>For more usage information, visit the website <a href="https://adgarnier.github.io/beer-app/">here</a>.</p>
+<p>For more usage information, visit the <a href="https://pub-lish.co.uk/oxford/">Pub’lish web app</a>.</p>
 <h2 id="license-disclosures">License &amp; Disclosures</h2>
 <p>This project is licensed under the MIT license. See: <a href="LICENSE">MIT</a>. Disclosures can be found <a href="DISCLOSURES.md">here</a>. For the use of AI in this project, see the <a href="AI_DISCLOSURE.md">AI Disclosure</a>.</p>
 <h2 id="acknowledgements">Acknowledgements</h2>
