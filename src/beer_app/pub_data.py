@@ -15,7 +15,7 @@ Commands:
 """
 
 REQUIRED_COLUMNS = {"ID", "Pub", "Road", "Location", "Sponsor", "Notes", "Latitude", "Longitude"}
-PUB_LIST = "pub_list_v3.csv"
+PUB_LIST = "pub_list_v4.csv"
 
 # Define the Pub class, this is used through much of the codebase
 @dataclass(frozen=True)
