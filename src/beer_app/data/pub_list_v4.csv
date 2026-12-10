@@ -28,7 +28,6 @@ The Cricketer's Arms,TRUE,Temple Road,Cowley,Independent,Locals pub with good at
 The Crown,TRUE,Cornmarket Street,City Centre,Nicholson's,"7 beers, mock parlour with little atmosphere. Beer Garden.",51.752228,-1.258342,27
 The Dew Drop Inn,TRUE,Banbury Road,Summertown,Mitchells and Butlers,USP: Only pub in Summertown. Outdoor seating. Slightly wary of non-locals.,51.777725,-1.264361,28
 The Donnington Arms,TRUE,Howard Street,Cowley,N/A,Pub with built-in Nepalese restaurant,51.741403,-1.230066,29
-The Duke of Cambridge,TRUE,Little Clarendon Street,Jericho,"Julian Rosser, Duke Bars","Perfectly nice cocktail bar, but decidedly not a pub (despite the name).",51.758781,-1.261623,30
 The Eagle and Child,TRUE,St Giles',City Centre,Nicholson's,"TEMPORARILY CLOSED; Tolkien, C.S.Lewis.",51.757252,-1.260308,31
 The Fir Tree,TRUE,Iffley Road,Cowley,Greene King,Open late (2am) on weekends. Outdoor seating. Olde Ale House decor.,51.744448,-1.239993,32
 The Fishes,TRUE,North Hinksey Village,North Hinksey,Peach's Pubs,USP: Beautiful beer garden. Large country food pub.,51.745247,-1.282549,33
@@ -49,7 +48,7 @@ The Jolly Farmers,TRUE,Paradise Street,City Centre,Rapscallion Pub Co.,"USP: Coz
 The Jolly Postboys,TRUE,Florence Park Road,Iffley,Drew Brammer and George Harwood-Dallyn,"No real ale, beer garden.",51.733693,-1.225019,48
 The Kings Arms,TRUE,Church Road,Sandford-on-Thames,N/A,On river at Sandford lock.,51.708199,-1.232207,49
 The King's Arms,TRUE,Holywell Street,City Centre,Young's,"USP: aka the KA, studentiest of student pubs, smells like popcorn, street seating.",51.755072,-1.254323,50
-The Lamb and Flag,TRUE,St Giles',City Centre,Community owned (Inklings),"Red raw and freshly scrubbed, the new L&F has an impressive array of local ales and a pleasantly spartan (if occasionally unfinished-looking) interior. A triumphant return for one of Oxford's favourite pubs thanks to the Inklings., Broad (local) ale selection.; Cornish beer, T.Hardy connections.",51.757426,1.259345,51
+The Lamb and Flag,TRUE,St Giles',City Centre,Community owned (Inklings),"Red raw and freshly scrubbed, the new L&F has an impressive array of local ales and a pleasantly spartan (if occasionally unfinished-looking) interior. A triumphant return for one of Oxford's favourite pubs thanks to the Inklings., Broad (local) ale selection.; Cornish beer, T.Hardy connections.",51.757426,-1.259345,51
 The Library,TRUE,Cowley Road,Cowley,Independent,Becoming more established as a pub with real beer.,51.747075,-1.234927,52
 The Lighthouse,TRUE,Park End Street,City Centre,Novandi Ltd,"Independent pub with a bright contemporary interior, & a small riverside terrace.",51.752923,-1.264468,53
 The Mad Hatter,TRUE,Iffley Road,Cowley,Independent,"Good as a bar, not so good as a pub.",51.748418,-1.242552,54
@@ -64,7 +63,7 @@ The Oranges and Lemons,TRUE,St Clement's Street,St Clement's,Young's,"Lots of pu
 The Oxford Blue,TRUE,Marston Street,Cowley,Independent,"USP: Best pizzas in Oxford, outdoor seating; Good guest beers.",51.747028,-1.240683,64
 The Oxford Retreat,TRUE,Hythe Bridge Street,City Centre,N/A,Outdoor seating. Near station. Specialist in cocktails,51.753373,-1.265209,65
 The Perch,TRUE,Binsey Lane,Binsey,Independent,"Expensive, beer garden. Old and thatched on Port Meadow. Now a gastropub.",51.765772,-1.28731,66
-The Plough Inn,TRUE,Wolvercote Green,Wolvercote,Greene King,"Large. Good beer. Has a ""library"". Beer Garden.",51.753523,-1.258779,67
+The Plough,TRUE,Wolvercote Green,Wolvercote,Greene King,"Large. Good beer. Has a ""library"". Beer Garden.",51.783506,-1.282479,67
 The Port Mahon,TRUE,St Clement's Street,Cowley,N/A,Music venue. Beer Garden.,51.750403,-1.239932,68
 The Prince of Wales (Cowley),TRUE,Horspath Road,Cowley,Greene King,Friendly estate pub. Good food.,51.738459,-1.201707,69
 The Prince of Wales (Iffley),TRUE,Church Way,Iffley,N/A,"Excellent, friendly community local pub. Beer Garden.",51.73017,-1.236866,70
@@ -97,3 +96,15 @@ The White Rabbit,TRUE,Friars Entry,City Centre,N/A,Uninspiring free house. Pizza
 The William Morris,TRUE,Between Towns Road,Temple Cowley,JD Wetherspoon,£1 pints of Ruddles. Wetherspoons. Huge.,51.732289,-1.217624,98
 The Wolvercote,TRUE,Godstow Road,Wolvercote,Independent,"Great food. Nice garden. My go-to Wolvercote pub after a walk through Port Meadow, beer garden",51.783628,-1.293527,100
 Wig and Pen,TRUE,George Street,City Centre,Greene King,"Large, multi-level pub with televised sports, cask ales & classic English grub like fish ’n’ chips.",51.753719,-1.259713,101
+Slug and Lettuce,TRUE,New Road,City Centre,Stonegate Group,Chain,51.75213,-1.262213,102
+Thirst,TRUE,Park End Street,City Centre,N/A,tbd,51.752882,-1.265292,103
+Bigfoot ,TRUE,Cowley Road,Cowley,N/A,tbd,51.748412,-1.239575,104
+Jojo's,TRUE,Cowley Road,Cowley,N/A,tbd,51.748385,-1.239661,105
+The Slow and Steady,TRUE,Abingdon Road,City Centre,"	The Dodo Pub Company",tbd,51.743833,-1.256183,106
+The Oxo Bar,TRUE,George Street,City Centre,N/A,tbd,51.753568,-1.262754,107
+Hank's Bar,TRUE,Queen Street,City Centre,N/A,tbd,51.751769,-1.258857,108
+Chez Mal,TRUE,New Road,City Centre,N/A,tbd,51.751593,-1.262465,109
+Flight Club,TRUE,St Ebbe's Street,City Centre,N/A,tbd,51.7490607,-1.2621978,110
+The Varsity Club,TRUE,High Street,City Centre,N/A,tbd,51.7523913,-1.2570207,111
+The Alchemist Bar,TRUE,Boon Square,City Centre,N/A,tbd,51.7489286,-1.261183,112
+Sandy's Piano Bar,TRUE,King Edward Street,City Centre,Oxford Wine Company,tbd,51.7520625,-1.2547573,113
