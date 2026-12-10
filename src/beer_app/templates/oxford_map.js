@@ -7,6 +7,70 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(map);
 
 const pubLayer = L.layerGroup().addTo(map);
+const searchForm = document.getElementById("map-search");
+const searchInput = document.getElementById("pub-search-input");
+const clearSearchButton = document.getElementById("clear-search");
+const searchStatus = document.getElementById("search-status");
+let allPubs = [];
+let visibleMarkers = new Map();
+
+function matchesSearch(pub, query) {
+  const searchable = [pub.name, pub.road, pub.location, pub.sponsor, pub.notes]
+    .filter(Boolean)
+    .join(" ")
+    .toLocaleLowerCase();
+  return query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+    .every(term => searchable.includes(term));
+}
+
+function applySearch() {
+  const query = searchInput.value.trim();
+  const matches = allPubs.filter(pub => matchesSearch(pub, query));
+  pubLayer.clearLayers();
+  visibleMarkers = new Map();
+
+  for (const pub of matches) {
+    const marker = L.marker([pub.latitude, pub.longitude]).addTo(pubLayer)
+      .bindPopup(createPopup(pub));
+    visibleMarkers.set(pub.id, marker);
+  }
+
+  if (!query) {
+    searchStatus.textContent = "";
+    if (matches.length) {
+      map.fitBounds(matches.map(pub => [pub.latitude, pub.longitude]), {
+        padding: [25, 25], maxZoom: 14
+      });
+    } else {
+      map.setView(oxford, 14);
+    }
+    return;
+  }
+
+  searchStatus.textContent = matches.length
+    ? `${matches.length} ${matches.length === 1 ? "pub" : "pubs"} found`
+    : "No pubs found";
+  if (matches.length === 1) {
+    const marker = visibleMarkers.get(matches[0].id);
+    map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 16));
+    marker.openPopup();
+  } else if (matches.length > 1) {
+    map.flyToBounds(matches.map(pub => [pub.latitude, pub.longitude]), {
+      padding: [35, 35], maxZoom: 16
+    });
+  }
+}
+
+searchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  applySearch();
+});
+searchInput.addEventListener("input", applySearch);
+clearSearchButton.addEventListener("click", () => {
+  searchInput.value = "";
+  applySearch();
+  searchInput.focus();
+});
 
 function createPopup(pub) {
   const popup = document.createElement("section");
@@ -94,20 +158,8 @@ async function refreshPubs() {
   }
 
   pubVersion = payload.version;
-  pubLayer.clearLayers();
-  const bounds = [];
-
-  for (const pub of payload.pubs) {
-    const coordinates = [pub.latitude, pub.longitude];
-    L.marker(coordinates).addTo(pubLayer).bindPopup(createPopup(pub));
-    bounds.push(coordinates);
-  }
-
-  if (bounds.length > 0) {
-    map.fitBounds(bounds, { padding: [25, 25], maxZoom: 14 });
-  } else {
-    map.setView(oxford, 14);
-  }
+  allPubs = payload.pubs;
+  applySearch();
 
   titleElement.textContent = `Oxford Pub Map · ${payload.pubs.length} pubs`;
 }

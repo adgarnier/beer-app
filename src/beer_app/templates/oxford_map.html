@@ -14,6 +14,13 @@
 </head>
 <body>
   <main id="map" aria-label="Interactive map of Oxford"></main>
+  <form id="map-search" role="search" aria-label="Search pubs on the map">
+    <label class="visually-hidden" for="pub-search-input">Search pubs</label>
+    <input id="pub-search-input" type="search" placeholder="Search pubs…" autocomplete="off">
+    <button type="submit">Search</button>
+    <button id="clear-search" type="button" aria-label="Clear search">×</button>
+    <p id="search-status" aria-live="polite"></p>
+  </form>
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
