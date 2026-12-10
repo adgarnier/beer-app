@@ -20,6 +20,11 @@ let showAllPubs = false;
 const search = document.getElementById("search");
 const mapSearch = document.getElementById("map-search-input");
 const mapSearchStatus = document.getElementById("map-search-status");
+const mapWelcome = document.querySelector(".map-welcome");
+const mapSearchOverlay = document.querySelector(".map-search");
+mapWelcome?.addEventListener("animationend", event => {
+  if (event.animationName === "welcome-fade") mapSearchOverlay?.classList.add("is-visible");
+});
 const visitFilter = document.getElementById("visit-filter");
 const empty = document.getElementById("empty");
 const status = document.getElementById("count");
