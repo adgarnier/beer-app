@@ -18,6 +18,8 @@ const pubList = document.getElementById("pubs");
 const pubsMore = document.getElementById("pubs-more");
 let showAllPubs = false;
 const search = document.getElementById("search");
+const mapSearch = document.getElementById("map-search-input");
+const mapSearchStatus = document.getElementById("map-search-status");
 const visitFilter = document.getElementById("visit-filter");
 const empty = document.getElementById("empty");
 const status = document.getElementById("count");
@@ -35,6 +37,7 @@ let visited = new Map();
 let storageReadable = true;
 let map;
 let markers;
+let markerByPubId = new Map();
 let accountSave = null;
 let accountActive = false;
 
@@ -238,7 +241,7 @@ function renderChart() {
     : []);
 }
 
-function render(openPubId = null) {
+function render(openPubId = null, focusMap = false) {
   const query = search.value.trim().toLowerCase();
   const filtered = pubs.filter(pub =>
     (visitFilter.value === "all" || (visitFilter.value === "visited") === visited.has(String(pub.id))) &&
@@ -253,6 +256,7 @@ function render(openPubId = null) {
   renderChart();
   pubList.replaceChildren();
   if (markers) markers.clearLayers();
+  markerByPubId = new Map();
   for (const pub of filtered) {
     const card = document.createElement("article"); card.className = "pub";
     const heading = document.createElement("h3"); heading.textContent = pub.name;
@@ -272,10 +276,23 @@ function render(openPubId = null) {
           iconSize: [30, 40], iconAnchor: [15, 37], popupAnchor: [0, -35]})
       };
       const marker = L.marker([pub.latitude, pub.longitude], options).addTo(markers).bindPopup(popup);
+      markerByPubId.set(pub.id, marker);
       if (pub.id === openPubId) {
         marker.openPopup();
         popupControls.button.focus();
       }
+    }
+  }
+  if (focusMap && markers) {
+    mapSearchStatus.textContent = search.value.trim()
+      ? `${filtered.length} ${filtered.length === 1 ? "pub" : "pubs"} found`
+      : "";
+    if (filtered.length === 1) {
+      const marker = markerByPubId.get(filtered[0].id);
+      map.flyTo(marker.getLatLng(), Math.max(map.getZoom(), 16));
+      marker.openPopup();
+    } else if (filtered.length > 1) {
+      map.flyToBounds(filtered.map(pub => [pub.latitude, pub.longitude]), {padding: [35, 35], maxZoom: 16});
     }
   }
   updatePubRows();
@@ -310,8 +327,15 @@ async function init() {
     pubs = await response.json(); render();
   } catch (_) { status.textContent = "Pubs unavailable"; showError("The pub list couldn't load. Please refresh and try again."); }
 }
-search.addEventListener("input", () => render());
-visitFilter.addEventListener("change", () => render());
+search.addEventListener("input", () => {
+  mapSearch.value = search.value;
+  render(null, true);
+});
+mapSearch.addEventListener("input", () => {
+  search.value = mapSearch.value;
+  render(null, true);
+});
+visitFilter.addEventListener("change", () => render(null, true));
 window.publishVisits = {
   local() { return Object.fromEntries(browserVisits); },
   useAccount(visits, save) {
